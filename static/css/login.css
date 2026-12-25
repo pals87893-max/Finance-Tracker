@@ -1,0 +1,181 @@
+/* ── Design tokens (same as signup) ─────────────────────── */
+:root {
+  --bg:          #eae6df;
+  --surface:     #f4f1eb;
+  --border:      #c8c3b8;
+  --text:        #1a1a1a;
+  --text-muted:  #5f5a54;
+  --accent:      #1a1a1a;
+  --accent-fg:   #f4f1eb;
+  --link:        #6d10c9;
+  --deco:        #d4cfc7;
+  --radius:      4px;
+  --ff-serif:    'Playfair Display', Georgia, serif;
+  --ff-sans:     'DM Sans', system-ui, sans-serif;
+}
+
+/* ── Reset ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Page ────────────────────────────────────────────────── */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  font-family: var(--ff-sans);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+}
+
+form { width: 100%; display: flex; justify-content: center; }
+
+/* ── Scene ───────────────────────────────────────────────── */
+.scene { position: relative; width: 100%; max-width: 420px; }
+
+.bg-shapes { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+.shape { position: absolute; border-radius: 50%; opacity: .35; }
+
+.shape--1 {
+  width: 340px; height: 340px;
+  top: -80px; right: -100px;
+  background: radial-gradient(circle, #d6d0c4 0%, transparent 70%);
+}
+.shape--2 {
+  width: 260px; height: 260px;
+  bottom: 60px; left: -120px;
+  background: radial-gradient(circle, #c9c3b6 0%, transparent 70%);
+}
+.shape--3 {
+  width: 180px; height: 180px;
+  bottom: -40px; right: 40px;
+  background: radial-gradient(circle, #bfb9ac 0%, transparent 70%);
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.07);
+  animation: card-in .55s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card__deco { height: 3px; background: var(--accent); }
+
+/* ── Header ──────────────────────────────────────────────── */
+.card__header {
+  padding: 2.4rem 2.6rem 1.8rem;
+  border-bottom: 1px solid var(--deco);
+  text-align: center;
+}
+
+.card__header h1 {
+  font-family: var(--ff-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  margin-bottom: .4rem;
+}
+
+.card__header p { font-size: .875rem; color: var(--text-muted); font-weight: 300; }
+
+/* ── Body ────────────────────────────────────────────────── */
+.card__body {
+  padding: 2rem 2.6rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* ── Field ───────────────────────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: .35rem; }
+
+.field label {
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.field input {
+  width: 100%;
+  padding: .6rem .85rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--ff-sans);
+  font-size: 1rem;
+  color: var(--text);
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.field input::placeholder { color: var(--text-muted); }
+
+.field input:focus {
+  outline: 2px solid transparent;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26,26,26,.15);
+}
+
+/* ── Alert ───────────────────────────────────────────────── */
+.alert { padding: .6rem .85rem; border-radius: var(--radius); font-size: .85rem; }
+.alert-danger  { background: #fbeae8; border: 1px solid #e8bdb9; color: #8b3a34; }
+.alert-success { background: #eaf3ec; border: 1px solid #b4d4bc; color: #2e6b3e; }
+
+/* ── Button ──────────────────────────────────────────────── */
+.btn {
+  width: 100%;
+  padding: .72rem 1.2rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--ff-sans);
+  font-size: .9rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: opacity .18s, transform .12s;
+}
+
+.btn:hover  { opacity: .88; }
+.btn:active { transform: scale(.985); }
+
+.btn:focus-visible,
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ── Sign-up link ────────────────────────────────────────── */
+.signup-link { text-align: center; font-size: .82rem; color: var(--text-muted); }
+
+.signup-link a {
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── Responsive and motion ───────────────────────────────── */
+@media (max-width: 480px) {
+  .card__header,
+  .card__body { padding-left: 1.4rem; padding-right: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+  .btn  { transition: none; }
+}
